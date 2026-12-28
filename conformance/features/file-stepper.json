@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "caseSensitive": true,
+  "steps": {
+    "given": [
+      {
+        "pattern": "a running server"
+      },
+      {
+        "pattern": "a running server with config:"
+      },
+      {
+        "pattern": "^a regex step with (\\d+) items$",
+        "opaque": true
+      }
+    ],
+    "when": [
+      {
+        "pattern": "receiving {event_type} update event {name} {state}",
+        "file": {
+          "param": "name",
+          "template": "assets/{feature_stem}/{scenario|slug}/events/{event_type}/update/{name}",
+          "paramFormat": "quoted"
+        }
+      },
+      {
+        "pattern": "receiving {event_type} update event {name}",
+        "file": {
+          "param": "name",
+          "template": "assets/{feature_stem}/{scenario|slug}/events/{event_type}/update/{name}",
+          "paramFormat": "quoted"
+        }
+      },
+      {
+        "pattern": "receiving {event_type} event {name}",
+        "file": {
+          "param": "name",
+          "template": "assets/{feature_stem}/{scenario|slug}/events/{event_type}/{name}",
+          "paramFormat": "quoted"
+        }
+      }
+    ],
+    "then": [
+      {
+        "pattern": "{key} equals asset 'shadowed.json'"
+      },
+      {
+        "pattern": "{key} equals asset {file_path}",
+        "file": {
+          "param": "file_path",
+          "template": "{feature_dir}/responses/{scenario|slug}/{file_path}",
+          "paramFormat": "quoted"
+        }
+      }
+    ],
+    "step": [
+      {
+        "pattern": "any keyword reads {file}",
+        "file": {
+          "param": "file",
+          "template": "shared/{file}",
+          "paramFormat": "quoted"
+        }
+      },
+      {
+        "pattern": "{anything} is ignored"
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+line-length = 80
+show-fixes = true
+target-version = "py310"
+
+[lint]
+preview = true
+# Summary of the lint rules: https://docs.astral.sh/ruff/rules/
+select = ["ALL"]
+ignore = [
+    "RET504",
+    "ANN002",
+    "ANN003",
+    "D1",
+    "D203",
+    "D212",
+    "CPY001",
+    "T201",
+    "T203",
+    "ARG",
+
+    # When using the formatter alongside the linter,
+    # it is recommended to omit the following linter rules,
+    # as mentioned here https://docs.astral.sh/ruff/formatter/#conflicting-lint-rules
+    "E203",
+    "W191",
+    "E111",
+    "E114",
+    "E117",
+    "D206",
+    "D300",
+    "Q000",
+    "Q001",
+    "Q002",
+    "Q003",
+    "COM812",
+    "COM819",
+]
+unfixable = ["ALL"]
+fixable = ["I", "W291", "RET501", "PIE790", "SIM101"]
+extend-safe-fixes = ["I", "SIM101"]
+
+[lint.per-file-ignores]
+"python/tests/**" = ["INP001", "S101", "S404", "S603"]
+"scripts/**" = ["INP001"]
+
+[lint.flake8-annotations]
+suppress-none-returning = true
+suppress-dummy-args = true
+mypy-init-return = true
+allow-star-arg-any = true
+
+[lint.pycodestyle]
+max-line-length = 80
+
+[lint.pylint]
+max-args = 10
+
+[lint.isort]
+combine-as-imports = true
+known-first-party = ["file_stepper"]
+
+[format]
+docstring-code-format = true
+indent-style = "space"
+line-ending = "lf"

@@ -1,0 +1,137 @@
+{
+  "slug": [
+    { "input": "frontpage in sitemap", "expected": "frontpage-in-sitemap" },
+    { "input": "updated url path, catalog first", "expected": "updated-url-path-catalog-first" },
+    { "input": "  Leading and trailing  ", "expected": "leading-and-trailing" },
+    { "input": "don't split apostrophes", "expected": "dont-split-apostrophes" },
+    { "input": "CamelCase and 123 numbers", "expected": "camelcase-and-123-numbers" },
+    { "input": "a -- b __ c", "expected": "a-b-c" },
+    { "input": "Grüße aus Köln", "expected": "grue-aus-koln" },
+    { "input": "café crème", "expected": "cafe-creme" },
+    { "input": "日本語", "expected": "" },
+    { "input": "", "expected": "" }
+  ],
+  "unquote": [
+    { "input": "'page.json'", "expected": "page.json" },
+    { "input": "\"page.json\"", "expected": "page.json" },
+    { "input": "page.json", "expected": "page.json" },
+    { "input": "'mixed\"", "expected": "'mixed\"" },
+    { "input": "'", "expected": "'" },
+    { "input": "''", "expected": "" },
+    { "input": "'a' 'b'", "expected": "a' 'b" }
+  ],
+  "render": [
+    {
+      "template": "assets/{feature_stem}/{scenario|slug}/{file_path}",
+      "variables": { "feature_stem": "cms_page", "scenario": "Front Page", "file_path": "page.json" },
+      "expected": "assets/cms_page/front-page/page.json"
+    },
+    {
+      "template": "{a}{a|slug}",
+      "variables": { "a": "A B" },
+      "expected": "A Ba-b"
+    },
+    {
+      "template": "no placeholders",
+      "variables": {},
+      "expected": "no placeholders"
+    },
+    { "template": "{missing}", "variables": {}, "error": true },
+    { "template": "{a|unknown}", "variables": { "a": "x" }, "error": true },
+    { "template": "{a", "variables": { "a": "x" }, "error": true },
+    { "template": "{a:d}", "variables": { "a": "x" }, "error": true }
+  ],
+  "match": [
+    {
+      "pattern": "{key} response json equals asset {file_path}",
+      "caseSensitive": true,
+      "text": "'page' response json equals asset 'page.json'",
+      "expected": {
+        "key": { "start": 0, "end": 6, "value": "'page'" },
+        "file_path": { "start": 34, "end": 45, "value": "'page.json'" }
+      }
+    },
+    {
+      "pattern": "receiving {event_type} event {path}",
+      "caseSensitive": true,
+      "text": "receiving 'page' update event 'a.json'",
+      "expected": {
+        "event_type": { "start": 10, "end": 23, "value": "'page' update" },
+        "path": { "start": 30, "end": 38, "value": "'a.json'" }
+      }
+    },
+    {
+      "pattern": "receiving {event_type} event {path}",
+      "caseSensitive": true,
+      "text": "receiving 'page' event 'a.json' 'failed'",
+      "expected": {
+        "event_type": { "start": 10, "end": 16, "value": "'page'" },
+        "path": { "start": 23, "end": 40, "value": "'a.json' 'failed'" }
+      }
+    },
+    {
+      "pattern": "receiving {event_type} event {path} {state}",
+      "caseSensitive": true,
+      "text": "receiving 'page' event 'a.json' 'failed'",
+      "expected": {
+        "event_type": { "start": 10, "end": 16, "value": "'page'" },
+        "path": { "start": 23, "end": 31, "value": "'a.json'" },
+        "state": { "start": 32, "end": 40, "value": "'failed'" }
+      }
+    },
+    {
+      "pattern": "receiving {event_type} event {path} {state}",
+      "caseSensitive": true,
+      "text": "receiving 'page' event 'a.json'",
+      "expected": null
+    },
+    {
+      "pattern": "a (literal) [regex] chars.* {x}?",
+      "caseSensitive": true,
+      "text": "a (literal) [regex] chars.* yes?",
+      "expected": { "x": { "start": 28, "end": 31, "value": "yes" } }
+    },
+    {
+      "pattern": "a (literal) [regex] chars.* {x}?",
+      "caseSensitive": true,
+      "text": "a (literal) [regex] charsXX yes?",
+      "expected": null
+    },
+    {
+      "pattern": "Status Is {code}",
+      "caseSensitive": true,
+      "text": "status is 200",
+      "expected": null
+    },
+    {
+      "pattern": "Status Is {code}",
+      "caseSensitive": false,
+      "text": "status is 200",
+      "expected": { "code": { "start": 10, "end": 13, "value": "200" } }
+    },
+    {
+      "pattern": "file {path}",
+      "caseSensitive": true,
+      "text": "file 'Grüße.json'",
+      "expected": { "path": { "start": 5, "end": 17, "value": "'Grüße.json'" } }
+    },
+    {
+      "pattern": "exact {x}",
+      "caseSensitive": true,
+      "text": "exact 1 and more",
+      "expected": { "x": { "start": 6, "end": 16, "value": "1 and more" } }
+    },
+    {
+      "pattern": "exact {x}",
+      "caseSensitive": true,
+      "text": "not exact 1",
+      "expected": null
+    },
+    {
+      "pattern": "{x}",
+      "caseSensitive": true,
+      "text": "",
+      "expected": null
+    }
+  ]
+}
