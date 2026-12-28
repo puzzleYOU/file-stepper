@@ -1,0 +1,27 @@
+name: Run tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  run-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: direnv-nix
+        uses: JRMurr/direnv-nix-action@v4.2.0
+      - name: Run tests
+        run: just test
+        shell: bash
+      - name: Build Python package
+        run: just wheel
+        shell: bash
+      - name: Build VS Code extension
+        run: just vsix
+        shell: bash
+      - name: Run tests in the nix sandbox
+        run: nix build -L
+        shell: bash
